@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cyber Security Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0b1020;
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:25px;
+    color:#00ffcc;
+    text-shadow:0 0 10px #00ffcc;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#11182d;
+    border:1px solid #1f2b4a;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 0 15px rgba(0,255,204,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(0,255,204,0.4);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#00ffcc;
+}
+
+.ip-box{
+    font-size:26px;
+    margin-top:10px;
+    font-weight:bold;
+    color:#ffffff;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.dot{
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:lime;
+    box-shadow:0 0 10px lime;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.3;
+    }
+}
+
+.alert{
+    background:#1b223d;
+    padding:12px;
+    border-left:5px solid red;
+    margin-bottom:10px;
+    border-radius:8px;
+}
+
+.alert.medium{
+    border-left:5px solid orange;
+}
+
+.alert.low{
+    border-left:5px solid yellow;
+}
+
+.password-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    margin-top:10px;
+    background:#0d1325;
+    color:white;
+    border:1px solid #00ffcc;
+}
+
+.strength{
+    margin-top:12px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.monitor{
+    margin-top:15px;
+}
+
+.bar{
+    height:20px;
+    background:#1c2745;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.fill{
+    height:100%;
+    width:50%;
+    background:linear-gradient(90deg,#00ffcc,#00aaff);
+    transition:1s;
+}
+
+.monitor p{
+    margin-bottom:8px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+    color:#aaa;
+}
+
+.live{
+    color:#00ffcc;
+    font-weight:bold;
+}
+
+@media(max-width:700px){
+    .title{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">🛡️ Cyber Security Dashboard</h1>
+
+<div class="grid">
+
+<!-- IP Tracker -->
+<div class="card">
+    <h2>🌐 IP Tracker</h2>
+    <p>Your Public IP Address:</p>
+    <div class="ip-box" id="ip">Loading...</div>
+</div>
+
+<!-- Network Status -->
+<div class="card">
+    <h2>📡 Network Status</h2>
+
+    <div class="status">
+        <div class="dot"></div>
+        <span id="networkText">Checking...</span>
+    </div>
+
+    <br>
+
+    <p><strong>Download Speed:</strong> 120 Mbps</p>
+    <p><strong>Upload Speed:</strong> 40 Mbps</p>
+    <p><strong>Latency:</strong> 18ms</p>
+</div>
+
+<!-- Threat Alerts -->
+<div class="card">
+    <h2>⚠ Threat Alerts</h2>
+
+    <div class="alert">
+        High Risk Login Attempt Detected
+    </div>
+
+    <div class="alert medium">
+        Medium Risk Malware Signature Found
+    </div>
+
+    <div class="alert low">
+        Low Risk Firewall Warning
+    </div>
+</div>
+
+<!-- Password Strength Checker -->
+<div class="card">
+    <h2>🔐 Password Strength Checker</h2>
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Enter Password">
+        <div class="strength" id="strength">Strength: </div>
+    </div>
+</div>
+
+<!-- Live System Monitor -->
+<div class="card">
+    <h2>💻 Live System Monitor</h2>
+
+    <div class="monitor">
+
+        <p>CPU Usage: <span id="cpuText">50%</span></p>
+        <div class="bar">
+            <div class="fill" id="cpuBar"></div>
+        </div>
+
+        <p>RAM Usage: <span id="ramText">60%</span></p>
+        <div class="bar">
+            <div class="fill" id="ramBar"></div>
+        </div>
+
+        <p>Disk Usage: <span id="diskText">40%</span></p>
+        <div class="bar">
+            <div class="fill" id="diskBar"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Live Time -->
+<div class="card">
+    <h2>⏰ Live Monitoring Time</h2>
+
+    <h1 class="live" id="clock"></h1>
+
+    <br>
+
+    <p>Security Monitoring Active 24/7</p>
+</div>
+
+</div>
+
+<div class="footer">
+    Cyber Security Dashboard Project using HTML CSS JavaScript
+</div>
+
+</div>
+
+<script>
+
+// ========================
+// IP TRACKER USING IPIFY API
+// ========================
+
+fetch("https://api.ipify.org?format=json")
+.then(response => response.json())
+.then(data => {
+    document.getElementById("ip").innerText = data.ip;
+})
+.catch(() => {
+    document.getElementById("ip").innerText = "Unable to Fetch IP";
+});
+
+// ========================
+// NETWORK STATUS
+// ========================
+
+function updateNetworkStatus(){
+    const statusText = document.getElementById("networkText");
+
+    if(navigator.onLine){
+        statusText.innerText = "Connected & Secure";
+        statusText.style.color = "lime";
+    }else{
+        statusText.innerText = "Disconnected";
+        statusText.style.color = "red";
+    }
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+
+updateNetworkStatus();
+
+// ========================
+// PASSWORD STRENGTH CHECKER
+// ========================
+
+const password = document.getElementById("password");
+const strength = document.getElementById("strength");
+
+password.addEventListener("input", () => {
+
+    const value = password.value;
+
+    if(value.length < 5){
+        strength.innerHTML = "Strength: Weak 🔴";
+        strength.style.color = "red";
+    }
+    else if(value.length < 8){
+        strength.innerHTML = "Strength: Medium 🟠";
+        strength.style.color = "orange";
+    }
+    else{
+        strength.innerHTML = "Strength: Strong 🟢";
+        strength.style.color = "lime";
+    }
+});
+
+// ========================
+// LIVE SYSTEM MONITOR
+// ========================
+
+function randomUsage(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function updateMonitor(){
+
+    const cpu = randomUsage(30,95);
+    const ram = randomUsage(20,90);
+    const disk = randomUsage(10,80);
+
+    document.getElementById("cpuBar").style.width = cpu + "%";
+    document.getElementById("ramBar").style.width = ram + "%";
+    document.getElementById("diskBar").style.width = disk + "%";
+
+    document.getElementById("cpuText").innerText = cpu + "%";
+    document.getElementById("ramText").innerText = ram + "%";
+    document.getElementById("diskText").innerText = disk + "%";
+}
+
+setInterval(updateMonitor,2000);
+
+updateMonitor();
+
+// ========================
+// LIVE CLOCK
+// ========================
+
+function updateClock(){
+
+    const now = new Date();
+
+    const time = now.toLocaleTimeString();
+
+    document.getElementById("clock").innerText = time;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
